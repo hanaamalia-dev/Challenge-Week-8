@@ -91,7 +91,7 @@ class ItemCard extends StatelessWidget {
                     ),
                   ),
                   onPressed: () {
-                    Navigator.pushNamed(context, 'update_mhs', arguments: {
+                    Navigator.pushNamed(context, 'update_todo', arguments: {
                       'desc_task': desc_task,
                       'date_create': date_create,
                       'due_date': due_date,
@@ -124,7 +124,7 @@ class ItemCard extends StatelessWidget {
                     showDialog(
                       context: context,
                       barrierDismissible: false,
-                      builder: (BuildContext context) {
+                      builder: (BuildContext dialogContext) {
                         return AlertDialog(
                           title: const Text("Warning"),
                           content: const Text("Remove this data?"),
@@ -132,14 +132,30 @@ class ItemCard extends StatelessWidget {
                             TextButton(
                               child: const Text('CANCEL'),
                               onPressed: () {
-                                Navigator.of(context).pop();
+                                Navigator.of(dialogContext).pop();
                               },
                             ),
                             TextButton(
                               child: const Text('REMOVE'),
-                              onPressed: () {
-                                mahasiswa.doc(documentId).delete();
-                                Navigator.of(context).pop();
+                              onPressed: () async {
+                                final messenger = ScaffoldMessenger.of(context);
+                                Navigator.of(dialogContext).pop();
+                                try {
+                                  await mahasiswa.doc(documentId).delete();
+                                  messenger.showSnackBar(
+                                    const SnackBar(
+                                      content: Text('To-Do berhasil dihapus dari Firebase!'),
+                                      backgroundColor: Colors.green,
+                                    ),
+                                  );
+                                } catch (e) {
+                                  messenger.showSnackBar(
+                                    SnackBar(
+                                      content: Text('Gagal menghapus: $e'),
+                                      backgroundColor: Colors.redAccent,
+                                    ),
+                                  );
+                                }
                               },
                             ),
                           ],

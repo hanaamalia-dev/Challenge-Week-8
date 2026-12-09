@@ -1,10 +1,12 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'firebase_options.dart';
+import 'page/add_todo.dart';
 import 'page/data_todo.dart';
 import 'page/home_page.dart';
 import 'page/login_page.dart';
 import 'page/register_page.dart';
+import 'page/update_todo.dart';
 import 'page/welcome_page.dart';
 
 void main() async {
@@ -30,8 +32,10 @@ class MyApp extends StatelessWidget {
         'login_screen': (context) => const LoginScreen(),
         'home_screen': (context) => const HomeScreen(),
         'data_todo': (context) => const DataMhs(),
+        'add_todo': (context) => const AddTodo(),
+        'update_todo': (context) => const UpdateTodo(),
       },
-      // Tombol Edit di ItemCard memanggil 'update_mhs' yang belum dibuat di modul.
+      // Cadangan kalau ada route yang belum terdaftar.
       onUnknownRoute: (settings) => MaterialPageRoute(
         builder: (context) => Scaffold(
           appBar: AppBar(title: const Text('Belum tersedia')),

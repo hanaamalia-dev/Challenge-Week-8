@@ -7,7 +7,6 @@ import '../network/dio_client.dart';
 import '../network/firebase_auth_api.dart';
 import '../network/firestore_user_api.dart';
 
-/// Exception khusus untuk kegagalan proses autentikasi Firebase.
 class AuthFailure implements Exception {
   final String message;
 
@@ -37,7 +36,6 @@ class AuthService {
   String get _apiKey => DefaultFirebaseOptions.currentPlatform.apiKey;
   String get _projectId => DefaultFirebaseOptions.currentPlatform.projectId;
 
-  /// Mendaftarkan user baru ke Firebase Auth lalu menyimpan profilnya ke Firestore.
   Future<AuthUserSession> register({
     required String email,
     required String password,
@@ -61,7 +59,6 @@ class AuthService {
     }
   }
 
-  /// Login user dengan email dan password melalui Firebase Auth REST API.
   Future<AuthUserSession> login({
     required String email,
     required String password,
